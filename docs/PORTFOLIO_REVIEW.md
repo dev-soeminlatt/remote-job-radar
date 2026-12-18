@@ -24,4 +24,10 @@ Review covered the allowlisted source/configuration/test files, documentation an
 
 Compatible updates removed the critical `cross-spawn` advisory; same-major `ws` and `semver` overrides address additional development-tool findings. Angular remains on major version 21. Breaking dependency upgrades were not forced. Remaining advisories matter when development tools process hostile archives, selectors or patterns; loopback binding is not a fix for those issues. Use trusted inputs and review upstream patches before broader tooling use. This review does not claim a vulnerability-free dependency tree.
 
-No GitHub repository, public push, cloud resource, external account connection or paid service is created by this preparation. Publication requires the owner's explicit approval.
+## Final publication review
+
+The owner approved publication to `dev-soeminlatt/remote-job-radar`. The final review repeated the committed-file/history privacy guard, Git integrity check, private-identifier scan and runtime dependency audit. The README, Mermaid architecture diagram, synthetic screenshots, local setup and testing instructions were reviewed. The known GitHub account in the clone URL is intentionally public, not a leaked private identifier.
+
+The remaining high-severity development dependency was rechecked: `tar@7.5.24` is the latest 7.x release. Its parents, `node-gyp@12.4.0` and `pacote@21.5.1`, require `^7.5.4` and `^7.4.3` respectively. No patched version within those ranges was available. For example, [GHSA-mhqm-9wj8-w7r4](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4) affects versions below 8.0.0; other current advisories also affect early 8.x releases. An unverified major override was deliberately not forced. The unresolved audit remains 1 high and 14 moderate development findings, with 0 runtime findings. Avoid untrusted archives and reassess upstream compatibility before upgrading this dependency chain.
+
+Publication includes only this clean source repository. It does not deploy the application, connect Gmail, activate paid services or modify the original working project and personal data.
