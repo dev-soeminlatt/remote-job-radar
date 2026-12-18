@@ -1,0 +1,4 @@
+// Local timer only. Keep this process and the Worker running. No account secrets are read here.
+let stopping=false;process.on('SIGINT',()=>{stopping=true;process.exit(0);});process.on('SIGTERM',()=>{stopping=true;process.exit(0);});
+console.log('Local scheduler running: checking due scans every minute. Enable schedules in the dashboard.');
+while(!stopping){try{const response=await fetch('http://127.0.0.1:8787/api/scheduler/tick',{method:'POST',headers:{Origin:'http://127.0.0.1:8787','X-Radar-Local':'1','Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(300000)});if(!response.ok)console.log('Scheduler request failed; check local API and dashboard.');else{const r=await response.json();if(!['idle','busy'].includes(r.status))console.log('Scheduled scan completed: '+r.status);}}catch{console.log('Local API unavailable or timed out; retrying in one minute.');}await new Promise(resolve=>setTimeout(resolve,60000));}

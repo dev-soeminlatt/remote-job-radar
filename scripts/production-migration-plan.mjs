@@ -1,0 +1,11 @@
+import {readdir,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {productionConfig} from './production-config.mjs';
+const config=await productionConfig();
+const files=(await readdir('migrations')).filter(n=>/^\d{4}_[a-z_]+\.sql$/.test(n)).sort();
+for(const file of files)console.log(file,createHash('sha256').update(await readFile('migrations/'+file)).digest('hex'));
+console.log('Plan only. No database connection or migration executed.');
+console.log('After separate deployment approval and replacement of the placeholder database ID:');
+console.log('npx wrangler d1 migrations list '+config.d1_databases[0].database_name+' --remote --config wrangler.production.jsonc');
+console.log('npx wrangler d1 migrations apply '+config.d1_databases[0].database_name+' --remote --config wrangler.production.jsonc');
+console.log('Back up first. Apply only to the verified target; never copy local SQLite or OAuth tokens.');

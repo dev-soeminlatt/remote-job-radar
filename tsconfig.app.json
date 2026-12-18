@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "compilerOptions": { "outDir": "./dist/types", "types": [] }, "files": ["src/main.ts"], "include": ["src/**/*.ts", "shared/**/*.ts"] }

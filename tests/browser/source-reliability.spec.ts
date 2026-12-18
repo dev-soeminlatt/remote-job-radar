@@ -1,0 +1,8 @@
+import {test,expect} from '@playwright/test';
+test('paused sources retain manual links and last success, survive bulk selection, and allow explicit retry',async({page,request})=>{
+ const settings=await (await request.get('/api/discovery')).json();const source=settings.sources.find((s:any)=>s.provider==='remoteok');source.enabled=false;source.pauseReason='SYNTHETIC: repeated TLS failures';const response=await request.put('/api/discovery',{headers:{Origin:'http://127.0.0.1:4200','X-Radar-Local':'1'},data:settings});expect(response.status()).toBe(200);
+ await page.goto('/');await page.getByRole('button',{name:'Auto-Scan & Sources',exact:false}).click();
+ const row=page.locator('.source-row').filter({has:page.getByRole('checkbox',{name:'Remote OK',exact:true})});await expect(row.getByText(/SYNTHETIC: repeated TLS failures/)).toBeVisible();await expect(row.getByRole('link',{name:'Manual search: Remote OK',exact:true})).toHaveAttribute('href','https://remoteok.com/remote-java-jobs');await expect(row.getByText(/Last successful scan:/)).toBeVisible();
+ await page.getByRole('button',{name:'Select All',exact:true}).click();await expect(row.getByRole('checkbox',{name:'Remote OK',exact:true})).not.toBeChecked();await expect(page.getByRole('checkbox',{name:'We Work Remotely',exact:true})).toBeDisabled();
+ await row.getByRole('checkbox',{name:'Remote OK',exact:true}).check();await expect(row.getByText(/SYNTHETIC: repeated TLS failures/)).toHaveCount(0);await page.reload();await page.getByRole('button',{name:'Auto-Scan & Sources',exact:false}).click();await expect(row.getByRole('checkbox',{name:'Remote OK',exact:true})).toBeChecked();
+});

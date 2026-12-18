@@ -1,0 +1,42 @@
+# Private reference materials and candidate data
+/references/
+/private/
+/backups/
+/.local/
+/.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Dependencies and generated artifacts
+node_modules/
+dist/
+.angular/
+coverage/
+test-results/
+playwright-report/
+*.log
+
+# Private production configuration and secret material
+/wrangler.production.jsonc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+!/.dev.vars.example
+
+# Local exports and temporary material
+/exports/
+/tmp/
+/temp/
+*.tmp
+*.bak
+tokens*.json

@@ -1,0 +1,45 @@
+// Illustrative placeholders only. Not a deployable account configuration.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "remote-job-radar-private",
+  "account_id": "00000000000000000000000000000000",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "upload_source_maps": false,
+  "observability": {
+    "enabled": false
+  },
+  "build": {
+    "command": "npm run build:production"
+  },
+  "assets": {
+    "directory": "dist/radar/browser",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "LOCAL_ONLY": "false",
+    "PUBLIC_ORIGIN": "https://remote-job-radar-private.example.workers.dev",
+    "ACCESS_ISSUER": "https://example.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "0000000000000000000000000000000000000000000000000000000000000000",
+    "GMAIL_ENABLED": "false",
+    "CRON_ENABLED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "radar-production",
+      "database_id": "00000000-0000-0000-0000-000000000002",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  }
+}

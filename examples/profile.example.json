@@ -1,0 +1,16 @@
+{
+  "version": "synthetic-demo-v1",
+  "name": "Demo Candidate",
+  "source": "SYNTHETIC portfolio demonstration; not a real resume",
+  "years": 8,
+  "remoteYears": 3,
+  "skills": [
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "REST APIs",
+    "PostgreSQL",
+    "CI/CD"
+  ],
+  "resumes": []
+}
